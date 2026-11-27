@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn tập Luật Hiến pháp Việt Nam</title>
+  <style>
+    :root {
+      --primary: #c8102e;
+      --primary-dark: #9a0c23;
+      --secondary: #1a365d;
+      --accent: #f7b32b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      padding: 1.5rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .logo span { font-size: 1.8rem; }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    nav button {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    nav button:hover, nav button.active {
+      background: white;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .section { display: none; animation: fadeIn 0.3s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--secondary);
+      margin: 1.8rem 0 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 3px solid var(--primary);
+      display: inline-block;
+    }
+    h3 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      margin: 1.3rem 0 0.6rem;
+    }
+    p, li { margin-bottom: 0.5rem; }
+    ul, ol { padding-left: 1.4rem; margin-bottom: 1rem; }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+    }
+    .card.highlight {
+      border-left: 5px solid var(--primary);
+    }
+    .card.blue { border-left: 5px solid #2563eb; }
+    .card.green { border-left: 5px solid var(--success); }
+    .card.yellow { border-left: 5px solid var(--accent); }
+    .badge {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      margin-right: 0.4rem;
+      font-weight: 600;
+    }
+    .badge.blue { background: #2563eb; }
+    .badge.green { background: var(--success); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .quiz-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem;
+      margin-bottom: 1rem;
+    }
+    .quiz-item .question {
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+    .options label {
+      display: block;
+      padding: 0.55rem 0.8rem;
+      margin: 0.3rem 0;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .options label:hover { background: #f1f5f9; }
+    .options input { margin-right: 0.5rem; }
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.55rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 0.6rem;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn.secondary {
+      background: var(--secondary);
+    }
+    .btn.secondary:hover { background: #0f2744; }
+    .result {
+      margin-top: 0.8rem;
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      font-weight: 500;
+      display: none;
+    }
+    .result.correct { background: #dcfce7; color: #166534; display: block; }
+    .result.wrong { background: #fee2e2; color: #991b1b; display: block; }
+    .flashcard {
+      background: linear-gradient(145deg, #fff, #f8fafc);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      margin-bottom: 1rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      min-height: 90px;
+    }
+    .flashcard:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 14px rgba(200,16,46,0.12);
+    }
+    .flashcard .front { font-weight: 600; color: var(--secondary); }
+    .flashcard .back {
+      display: none;
+      margin-top: 0.7rem;
+      padding-top: 0.7rem;
+      border-top: 1px dashed var(--border);
+      color: var(--text);
+    }
+    .flashcard.open .back { display: block; }
+    .flashcard.open .front { color: var(--primary); }
+    .tip {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      margin: 1rem 0;
+    }
+    .tip strong { color: #b45309; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.8rem;
+      text-align: left;
+    }
+    th {
+      background: var(--secondary);
+      color: white;
+    }
+    tr:nth-child(even) { background: #f8fafc; }
+    .score-box {
+      text-align: center;
+      padding: 1.2rem;
+      background: #f0fdf4;
+      border-radius: 12px;
+      margin-top: 1rem;
+      display: none;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 600px) {
+      .logo { font-size: 1.15rem; }
+      nav button { font-size: 0.8rem; padding: 0.35rem 0.7rem; }
+      h2 { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span>📜</span> Ôn tập Luật Hiến pháp
+      </div>
+      <nav id="mainNav">
+        <button class="active" data-section="overview">Tổng quan</button>
+        <button data-section="principles">Nguyên tắc</button>
+        <button data-section="rights">Quyền con người</button>
+        <button data-section="apparatus">Bộ máy NN</button>
+        <button data-section="economy">Kinh tế</button>
+        <button data-section="quiz">Trắc nghiệm</button>
+        <button data-section="essay">Tự luận</button>
+        <button data-section="flashcard">Flashcard</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- TỔNG QUAN -->
+    <section id="overview" class="section active">
+      <h1>Ôn tập Luật Hiến pháp Việt Nam</h1>
+      <p style="color:var(--muted); margin-bottom:1.2rem;">Dựa trên Hiến pháp 2013 (sửa đổi, bổ sung 2025), Luật tổ chức Quốc hội, Chính phủ, Tòa án, Viện kiểm sát, chính quyền địa phương và Luật Quốc tịch.</p>
+
+      <div class="card highlight">
+        <h3>📌 Cấu trúc đề thi 90 phút</h3>
+        <ul>
+          <li><strong>Nhận định đúng/sai</strong> – 3 điểm</li>
+          <li><strong>Câu hỏi tự luận</strong> – 2 điểm (thường về nguyên tắc hoạt động bộ máy Nhà nước hoặc hệ thống chính trị)</li>
+          <li><strong>Bài tập</strong> – 5 điểm (2 bài nhỏ về bộ máy Nhà nước, quyền con người/công dân, chính sách kinh tế)</li>
+        </ul>
+      </div>
+
+      <div class="tip">
+        <strong>⚠️ Chú ý trọng tâm:</strong> Quyền con người; vị trí – chức năng – cơ cấu tổ chức – hoạt động của các cơ quan trong bộ máy Nhà nước.
+      </div>
+
+      <div class="card blue">
+        <h3>📚 Tài liệu cần nắm</h3>
+        <ul>
+          <li>Hiến pháp năm 2013 (sửa đổi, bổ sung 2025)</li>
+          <li>Luật Tổ chức Quốc hội</li>
+          <li>Luật Tổ chức Chính phủ</li>
+          <li>Luật Tổ chức Tòa án nhân dân & Viện kiểm sát nhân dân</li>
+          <li>Luật Tổ chức chính quyền địa phương</li>
+          <li>Luật Quốc tịch Việt Nam (tham khảo)</li>
+        </ul>
+      </div>
+
+      <div class="card yellow">
+        <h3>🚫 Nội dung không ôn (theo yêu cầu)</h3>
+        <ul>
+          <li>Chính sách giáo dục, xã hội, văn hóa, khoa học – công nghệ, môi trường</li>
+          <li>Chính sách đối ngoại và an ninh – quốc phòng</li>
+          <li>Chế độ bầu cử</li>
+          <li>Kiểm toán Nhà nước</li>
+          <li>Lịch sử lập hiến Việt Nam</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- NGUYÊN TẮC -->
+    <section id="principles" class="section">
+      <h2>Nguyên tắc tổ chức & hoạt động của bộ máy Nhà nước</h2>
+      <p>Đây là nội dung thường ra ở câu tự luận 2 điểm.</p>
+
+      <div class="card highlight">
+        <h3>1. Nguyên tắc quyền lực nhà nước thuộc về Nhân dân</h3>
+        <p>Điều 2 Hiến pháp: Nhà nước CHXHCN Việt Nam là nhà nước pháp quyền XHCN của Nhân dân, do Nhân dân, vì Nhân dân. Tất cả quyền lực nhà nước thuộc về Nhân dân.</p>
+        <p>Nhân dân thực hiện quyền lực bằng dân chủ trực tiếp và dân chủ đại diện (Quốc hội, Hội đồng nhân dân).</p>
+      </div>
+
+      <div class="card blue">
+        <h3>2. Nguyên tắc quyền lực nhà nước thống nhất, có phân công – phối hợp – kiểm soát</h3>
+        <p><strong>Điều 2 khoản 3 Hiến pháp:</strong> Quyền lực nhà nước là thống nhất, có sự phân công, phối hợp, kiểm soát giữa các cơ quan nhà nước trong việc thực hiện các quyền lập pháp, hành pháp, tư pháp.</p>
+        <ul>
+          <li><strong>Lập pháp:</strong> Quốc hội</li>
+          <li><strong>Hành pháp:</strong> Chính phủ</li>
+          <li><strong>Tư pháp:</strong> Tòa án nhân dân</li>
+        </ul>
+        <p>Không phải “tam quyền phân lập” theo mô hình phương Tây, mà là quyền lực thống nhất với sự phân công rõ ràng và cơ chế kiểm soát lẫn nhau.</p>
+      </div>
+
+      <div class="card green">
+        <h3>3. Nguyên tắc tập trung dân chủ</h3>
+        <p><strong>Điều 8 khoản 1:</strong> Nhà nước được tổ chức và hoạt động theo Hiến pháp và pháp luật, quản lý xã hội bằng Hiến pháp và pháp luật, thực hiện nguyên tắc tập trung dân chủ.</p>
+        <ul>
+          <li>Dân chủ ở cơ sở, tập trung ở cấp trên</li>
+          <li>Cấp dưới phục tùng cấp trên; cá nhân phục tùng tổ chức</li>
+          <li>Quyết định theo đa số, thiểu số phục tùng đa số</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>4. Các nguyên tắc khác quan trọng</h3>
+        <ul>
+          <li><strong>Pháp chế XHCN:</strong> Tổ chức và hoạt động theo Hiến pháp, pháp luật.</li>
+          <li><strong>Đảng lãnh đạo:</strong> Đảng Cộng sản Việt Nam là lực lượng lãnh đạo Nhà nước và xã hội (Điều 4).</li>
+          <li><strong>Phục vụ Nhân dân:</strong> Cơ quan nhà nước, cán bộ phải tôn trọng, tận tụy phục vụ Nhân dân, chịu sự giám sát của Nhân dân (Điều 8 khoản 2).</li>
+          <li><strong>Bình đẳng dân tộc, đoàn kết:</strong> Các dân tộc bình đẳng, đoàn kết, tôn trọng và giúp nhau cùng phát triển.</li>
+        </ul>
+      </div>
+
+      <div class="tip">
+        <strong>💡 Gợi ý tự luận:</strong> Khi trả lời “Trình bày nguyên tắc tổ chức và hoạt động của bộ máy Nhà nước”, nên nêu rõ 3–4 nguyên tắc chính (quyền lực thuộc về Nhân dân; thống nhất – phân công – phối hợp – kiểm soát; tập trung dân chủ; pháp chế), giải thích ngắn gọn + dẫn chiếu Điều Hiến pháp.
+      </div>
+    </section>
+
+    <!-- QUYỀN CON NGƯỜI -->
+    <section id="rights" class="section">
+      <h2>Quyền con người, quyền & nghĩa vụ cơ bản của công dân</h2>
+      <p>Chương II Hiến pháp 2013 (Điều 14–49) – trọng tâm lớn của đề thi.</p>
+
+      <div class="card highlight">
+        <h3>Điều 14 – Nguyên tắc chung</h3>
+        <ol>
+          <li>Các quyền con người, quyền công dân về chính trị, dân sự, kinh tế, văn hóa, xã hội được <strong>công nhận, tôn trọng, bảo vệ, bảo đảm</strong> theo Hiến pháp và pháp luật.</li>
+          <li>Quyền con người, quyền công dân <strong>chỉ có thể bị hạn chế theo quy định của luật</strong> trong trường hợp cần thiết vì lý do: quốc phòng, an ninh quốc gia, trật tự – an toàn xã hội, đạo đức xã hội, sức khỏe cộng đồng.</li>
+        </ol>
+      </div>
+
+      <div class="card blue">
+        <h3>Điều 15 – Quan hệ quyền – nghĩa vụ</h3>
+        <ul>
+          <li>Quyền công dân không tách rời nghĩa vụ công dân.</li>
+          <li>Mọi người có nghĩa vụ tôn trọng quyền của người khác.</li>
+          <li>Việc thực hiện quyền không được xâm phạm lợi ích quốc gia, dân tộc, quyền và lợi ích hợp pháp của người khác.</li>
+        </ul>
+      </div>
+
+      <h3>Nhóm quyền dân sự – chính trị chính</h3>
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge">Điều 16</span> Bình đẳng trước pháp luật; không bị phân biệt đối xử.
+        </div>
+        <div class="card">
+          <span class="badge">Điều 19</span> Quyền sống; tính mạng được pháp luật bảo hộ.
+        </div>
+        <div class="card">
+          <span class="badge">Điều 20</span> Bất khả xâm phạm về thân thể; không bị tra tấn, nhục hình.
+        </div>
+        <div class="card">
+          <span class="badge">Điều 21</span> Bí mật đời tư, thư tín, điện thoại, thông tin riêng tư.
+        </div>
+        <div class="card">
+          <span class="badge">Điều 22</span> Bất khả xâm phạm về chỗ ở.
+        </div>
+        <div class="card">
+          <span class="badge">Điều 23</span> Tự do đi lại, cư trú trong nước; ra nước ngoài và về nước.
+        </div>
+        <div class="card">
+          <span class="badge">Điều 24</span> Tự do tín ngưỡng, tôn giáo.
+        </div>
+        <div class="card">
+          <span class="badge">Điều 25</span> Tự do ngôn luận, báo chí, tiếp cận thông tin, hội họp, lập hội, biểu tình.
+        </div>
+      </div>
+
+      <h3>Nhóm quyền kinh tế – xã hội – văn hóa</h3>
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge green">Điều 32</span> Quyền sở hữu về thu nhập hợp pháp, của cải, nhà ở, tư liệu sản xuất, vốn góp… Được thừa kế.
+        </div>
+        <div class="card">
+          <span class="badge green">Điều 33</span> Mọi người có quyền tự do kinh doanh trong những ngành nghề pháp luật không cấm.
+        </div>
+        <div class="card">
+          <span class="badge green">Điều 35</span> Công dân có quyền làm việc, lựa chọn nghề nghiệp, việc làm và nơi làm việc.
+        </div>
+        <div class="card">
+          <span class="badge green">Điều 26</span> Nam, nữ bình đẳng về mọi mặt; Nhà nước bảo đảm quyền và cơ hội bình đẳng giới.
+        </div>
+      </div>
+
+      <div class="card yellow">
+        <h3>Quốc tịch (tham khảo Luật Quốc tịch 2008)</h3>
+        <ul>
+          <li>Nguyên tắc: Công dân Việt Nam có <strong>một quốc tịch</strong> là quốc tịch Việt Nam (trừ trường hợp luật quy định khác – nguyên tắc mềm dẻo).</li>
+          <li>Người có quốc tịch Việt Nam là công dân Việt Nam → hưởng quyền công dân và phải thực hiện nghĩa vụ công dân.</li>
+          <li>Điều kiện nhập quốc tịch: năng lực hành vi đầy đủ, tuân thủ Hiến pháp – pháp luật, biết tiếng Việt, thường trú từ 5 năm trở lên, có khả năng bảo đảm cuộc sống… (có một số trường hợp được miễn điều kiện).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BỘ MÁY NHÀ NƯỚC -->
+    <section id="apparatus" class="section">
+      <h2>Bộ máy Nhà nước – Vị trí, chức năng, cơ cấu</h2>
+
+      <!-- Quốc hội -->
+      <div class="card highlight">
+        <h3>1. Quốc hội (Điều 69–85 Hiến pháp)</h3>
+        <p><strong>Vị trí:</strong> Cơ quan đại biểu cao nhất của Nhân dân, cơ quan quyền lực nhà nước cao nhất.</p>
+        <p><strong>Chức năng:</strong></p>
+        <ul>
+          <li>Thực hiện quyền lập hiến, lập pháp</li>
+          <li>Quyết định các vấn đề quan trọng của đất nước</li>
+          <li>Giám sát tối cao đối với hoạt động của Nhà nước</li>
+        </ul>
+        <p><strong>Cơ cấu tổ chức chính:</strong></p>
+        <ul>
+          <li>Đại biểu Quốc hội (không quá 500, trong đó chuyên trách tối thiểu khoảng 40%)</li>
+          <li>Ủy ban Thường vụ Quốc hội (cơ quan thường trực)</li>
+          <li>Hội đồng Dân tộc và các Ủy ban của Quốc hội</li>
+          <li>Đoàn đại biểu Quốc hội</li>
+        </ul>
+        <p><strong>Nguyên tắc hoạt động:</strong> Làm việc theo chế độ hội nghị, quyết định theo đa số.</p>
+      </div>
+
+      <!-- Chủ tịch nước -->
+      <div class="card blue">
+        <h3>2. Chủ tịch nước (Điều 86–93)</h3>
+        <p><strong>Vị trí:</strong> Người đứng đầu Nhà nước, thay mặt nước CHXHCN Việt Nam về đối nội và đối ngoại.</p>
+        <p>Do Quốc hội bầu trong số đại biểu Quốc hội. Chịu trách nhiệm và báo cáo công tác trước Quốc hội.</p>
+      </div>
+
+      <!-- Chính phủ -->
+      <div class="card green">
+        <h3>3. Chính phủ (Điều 94–101)</h3>
+        <p><strong>Vị trí:</strong> Cơ quan hành chính nhà nước cao nhất, thực hiện quyền hành pháp, là cơ quan chấp hành của Quốc hội.</p>
+        <p><strong>Thành phần:</strong> Thủ tướng, các Phó Thủ tướng, Bộ trưởng và Thủ trưởng cơ quan ngang Bộ.</p>
+        <p><strong>Nguyên tắc tổ chức & hoạt động:</strong></p>
+        <ul>
+          <li>Tuân thủ Hiến pháp, pháp luật; thực hiện nguyên tắc tập trung dân chủ</li>
+          <li>Tập thể lãnh đạo, cá nhân phụ trách; đề cao trách nhiệm người đứng đầu</li>
+          <li>Phân quyền, phân cấp hợp lý với chính quyền địa phương</li>
+          <li>Bộ máy tinh gọn, hiệu năng, hiệu lực, hiệu quả</li>
+        </ul>
+        <p>Chịu trách nhiệm trước Quốc hội và báo cáo công tác trước Quốc hội, UBTVQH, Chủ tịch nước.</p>
+      </div>
+
+      <!-- Tòa án -->
+      <div class="card">
+        <h3>4. Tòa án nhân dân (Điều 102–106)</h3>
+        <p><strong>Vị trí:</strong> Cơ quan xét xử, thực hiện quyền tư pháp.</p>
+        <p><strong>Nhiệm vụ:</strong> Bảo vệ công lý, bảo vệ quyền con người, quyền công dân, bảo vệ chế độ XHCN, bảo vệ lợi ích Nhà nước, quyền và lợi ích hợp pháp của tổ chức, cá nhân.</p>
+        <p>Hệ thống: Tòa án nhân dân tối cao và các Tòa án khác do luật định.</p>
+        <p>Tòa án nhân dân tối cao là cơ quan xét xử cao nhất; giám đốc việc xét xử của các Tòa án khác (trừ trường hợp luật định).</p>
+      </div>
+
+      <!-- Viện kiểm sát -->
+      <div class="card">
+        <h3>5. Viện kiểm sát nhân dân (Điều 107–109)</h3>
+        <p><strong>Chức năng:</strong> Thực hành quyền công tố và kiểm sát hoạt động tư pháp.</p>
+        <p><strong>Nhiệm vụ:</strong> Bảo vệ pháp luật, bảo vệ quyền con người, quyền công dân, bảo vệ chế độ XHCN, bảo vệ lợi ích Nhà nước, quyền và lợi ích hợp pháp của tổ chức, cá nhân; góp phần bảo đảm pháp luật được chấp hành nghiêm chỉnh và thống nhất.</p>
+        <p>Viện trưởng cấp dưới chịu sự lãnh đạo của Viện trưởng cấp trên; thống nhất dưới sự lãnh đạo của Viện trưởng Viện KSND tối cao.</p>
+      </div>
+
+      <!-- Chính quyền địa phương -->
+      <div class="card yellow">
+        <h3>6. Chính quyền địa phương (Điều 110–116)</h3>
+        <p>Được tổ chức ở các đơn vị hành chính. Cấp chính quyền địa phương gồm <strong>Hội đồng nhân dân</strong> và <strong>Ủy ban nhân dân</strong>.</p>
+        <ul>
+          <li><strong>HĐND:</strong> Cơ quan quyền lực nhà nước ở địa phương, do cử tri địa phương bầu, đại diện ý chí nguyện vọng của Nhân dân địa phương.</li>
+          <li><strong>UBND:</strong> Do HĐND cùng cấp bầu, là cơ quan chấp hành của HĐND, cơ quan hành chính nhà nước ở địa phương.</li>
+        </ul>
+        <p>Nguyên tắc: Hiện đại, minh bạch, phục vụ Nhân dân, chịu sự giám sát của Nhân dân; HĐND làm việc theo chế độ hội nghị, quyết định theo đa số.</p>
+      </div>
+
+      <div class="tip">
+        <strong>💡 So sánh nhanh:</strong>
+        <table>
+          <tr><th>Cơ quan</th><th>Vị trí / Chức năng chính</th></tr>
+          <tr><td>Quốc hội</td><td>Quyền lực cao nhất – Lập pháp + Giám sát tối cao</td></tr>
+          <tr><td>Chính phủ</td><td>Hành chính cao nhất – Hành pháp</td></tr>
+          <tr><td>Tòa án ND</td><td>Xét xử – Tư pháp</td></tr>
+          <tr><td>Viện KSND</td><td>Công tố + Kiểm sát tư pháp</td></tr>
+          <tr><td>HĐND</td><td>Quyền lực nhà nước ở địa phương</td></tr>
+          <tr><td>UBND</td><td>Hành chính nhà nước ở địa phương</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- KINH TẾ -->
+    <section id="economy" class="section">
+      <h2>Chính sách kinh tế theo Hiến pháp</h2>
+
+      <div class="card highlight">
+        <h3>Điều 50 – Mục tiêu phát triển</h3>
+        <p>Xây dựng nền kinh tế <strong>độc lập, tự chủ</strong>, phát huy nội lực, hội nhập – hợp tác quốc tế, gắn kết với phát triển văn hóa, thực hiện tiến bộ và công bằng xã hội, bảo vệ môi trường, thực hiện công nghiệp hóa, hiện đại hóa đất nước.</p>
+      </div>
+
+      <div class="card blue">
+        <h3>Điều 51 – Mô hình kinh tế</h3>
+        <ol>
+          <li>Nền kinh tế <strong>thị trường định hướng xã hội chủ nghĩa</strong> với nhiều hình thức sở hữu, nhiều thành phần kinh tế; <strong>kinh tế nhà nước giữ vai trò chủ đạo</strong>.</li>
+          <li>Các thành phần kinh tế đều là bộ phận quan trọng của nền kinh tế quốc dân. Các chủ thể bình đẳng, hợp tác và cạnh tranh theo pháp luật.</li>
+          <li>Nhà nước khuyến khích, tạo điều kiện cho doanh nhân, doanh nghiệp và cá nhân, tổ chức khác đầu tư, sản xuất, kinh doanh. Tài sản hợp pháp được pháp luật bảo hộ và <strong>không bị quốc hữu hóa</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="card green">
+        <h3>Điều 52 – Vai trò của Nhà nước</h3>
+        <p>Nhà nước xây dựng và hoàn thiện thể chế kinh tế, điều tiết nền kinh tế trên cơ sở tôn trọng các quy luật thị trường; thực hiện phân công, phân cấp, phân quyền trong quản lý nhà nước; thúc đẩy liên kết kinh tế vùng; bảo đảm tính thống nhất của nền kinh tế quốc dân.</p>
+      </div>
+
+      <div class="card">
+        <h3>Các quy định liên quan khác</h3>
+        <ul>
+          <li><strong>Điều 53:</strong> Đất đai, tài nguyên nước, khoáng sản, nguồn lợi vùng biển – vùng trời, tài nguyên thiên nhiên khác và tài sản do Nhà nước đầu tư, quản lý là tài sản công thuộc sở hữu toàn dân do Nhà nước đại diện chủ sở hữu và thống nhất quản lý.</li>
+          <li><strong>Điều 54:</strong> Đất đai là tài nguyên đặc biệt, nguồn lực quan trọng. Quyền sử dụng đất được pháp luật bảo hộ. Nhà nước thu hồi đất trong trường hợp thật cần thiết do luật định vì mục đích quốc phòng, an ninh hoặc phát triển kinh tế – xã hội vì lợi ích quốc gia, công cộng.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TRẮC NGHIỆM -->
+    <section id="quiz" class="section">
+      <h2>Ôn nhận định đúng / sai & trắc nghiệm</h2>
+      <p>Chọn đáp án rồi nhấn “Kiểm tra”. Có thể làm nhiều lần.</p>
+
+      <div class="quiz-item" data-correct="b">
+        <div class="question">1. Theo Điều 2 khoản 3 Hiến pháp 2013, quyền lực nhà nước là thống nhất và có sự:</div>
+        <div class="options">
+          <label><input type="radio" name="q1" value="a"> Phân lập tuyệt đối giữa lập pháp, hành pháp, tư pháp</label>
+          <label><input type="radio" name="q1" value="b"> Phân công, phối hợp, kiểm soát giữa các cơ quan nhà nước</label>
+          <label><input type="radio" name="q1" value="c"> Tập trung hoàn toàn vào Quốc hội</label>
+          <label><input type="radio" name="q1" value="d"> Phân chia ngang bằng cho ba nhánh quyền lực</label>
+        </div>
+        <button class="btn" onclick="checkQuiz(this)">Kiểm tra</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="quiz-item" data-correct="a">
+        <div class="question">2. Quốc hội là cơ quan:</div>
+        <div class="options">
+          <label><input type="radio" name="q2" value="a"> Đại biểu cao nhất của Nhân dân, cơ quan quyền lực nhà nước cao nhất</label>
+          <label><input type="radio" name="q2" value="b"> Hành chính nhà nước cao nhất</label>
+          <label><input type="radio" name="q2" value="c"> Xét xử cao nhất</label>
+          <label><input type="radio" name="q2" value="d"> Thường trực của Chính phủ</label>
+        </div>
+        <button class="btn" onclick="checkQuiz(this)">Kiểm tra</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="quiz-item" data-correct="c">
+        <div class="question">3. Chính phủ thực hiện quyền:</div>
+        <div class="options">
+          <label><input type="radio" name="q3" value="a"> Lập pháp</label>
+          <label><input type="radio" name="q3" value="b"> Tư pháp</label>
+          <label><input type="radio" name="q3" value="c"> Hành pháp</label>
+          <label><input type="radio" name="q3" value="d"> Giám sát tối cao</label>
+        </div>
+        <button class="btn" onclick="checkQuiz(this)">Kiểm tra</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="quiz-item" data-correct="b">
+        <div class="question">4. Quyền con người, quyền công dân chỉ có thể bị hạn chế theo quy định của luật trong trường hợp cần thiết vì lý do:</div>
+        <div class="options">
+          <label><input type="radio" name="q4" value="a"> Bất kỳ lý do nào do cơ quan nhà nước quyết định</label>
+          <label><input type="radio" name="q4" value="b"> Quốc phòng, an ninh quốc gia, trật tự an toàn xã hội, đạo đức xã hội, sức khỏe cộng đồng</label>
+          <label><input type="radio" name="q4" value="c"> Chỉ vì lý do kinh tế</label>
+          <label><input type="radio" name="q4" value="d"> Theo quyết định của Chủ tịch nước</label>
+        </div>
+        <button class="btn" onclick="checkQuiz(this)">Kiểm tra</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="quiz-item" data-correct="a">
+        <div class="question">5. Tòa án nhân dân là cơ quan:</div>
+        <div class="options">
+          <label><input type="radio" name="q5" value="a"> Xét xử, thực hiện quyền tư pháp</label>
+          <label><input type="radio" name="q5" value="b"> Thực hành quyền công tố</label>
+          <label><input type="radio" name="q5" value="c"> Hành chính nhà nước cao nhất</label>
+          <label><input type="radio" name="q5" value="d"> Lập pháp</label>
+        </div>
+        <button class="btn" onclick="checkQuiz(this)">Kiểm tra</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="quiz-item" data-correct="b">
+        <div class="question">6. Viện kiểm sát nhân dân có chức năng:</div>
+        <div class="options">
+          <label><input type="radio" name="q6" value="a"> Xét xử các vụ án</label>
+          <label><input type="radio" name="q6" value="b"> Thực hành quyền công tố và kiểm sát hoạt động tư pháp</label>
+          <label><input type="radio" name="q6" value="c"> Ban hành luật</label>
+          <label><input type="radio" name="q6" value="d"> Quản lý hành chính nhà nước</label>
+        </div>
+        <button class="btn" onclick="checkQuiz(this)">Kiểm tra</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="quiz-item" data-correct="a">
+        <div class="question">7. Nền kinh tế Việt Nam theo Hiến pháp là:</div>
+        <div class="options">
+          <label><input type="radio" name="q7" value="a"> Kinh tế thị trường định hướng xã hội chủ nghĩa; kinh tế nhà nước giữ vai trò chủ đạo</label>
+          <label><input type="radio" name="q7" value="b"> Kinh tế kế hoạch hóa tập trung</label>
+          <label><input type="radio" name="q7" value="c"> Kinh tế thị trường tự do hoàn toàn</label>
+          <label><input type="radio" name="q7" value="d"> Kinh tế hỗn hợp không định hướng</label>
+        </div>
+        <button class="btn" onclick="checkQuiz(this)">Kiểm tra</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="quiz-item" data-correct="c">
+        <div class="question">8. Nguyên tắc tổ chức và hoạt động của Nhà nước theo Điều 8 Hiến pháp bao gồm:</div>
+        <div class="options">
+          <label><input type="radio" name="q8" value="a"> Chỉ nguyên tắc dân chủ</label>
+          <label><input type="radio" name="q8" value="b"> Chỉ nguyên tắc tập trung</label>
+          <label><input type="radio" name="q8" value="c"> Tổ chức và hoạt động theo Hiến pháp, pháp luật; thực hiện nguyên tắc tập trung dân chủ</label>
+          <label><input type="radio" name="q8" value="d"> Phân quyền tuyệt đối</label>
+        </div>
+        <button class="btn" onclick="checkQuiz(this)">Kiểm tra</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="quiz-item" data-correct="b">
+        <div class="question">9. Chủ tịch nước do ai bầu?</div>
+        <div class="options">
+          <label><input type="radio" name="q9" value="a"> Nhân dân trực tiếp bầu</label>
+          <label><input type="radio" name="q9" value="b"> Quốc hội bầu trong số đại biểu Quốc hội</label>
+          <label><input type="radio" name="q9" value="c"> Đảng chỉ định</label>
+          <label><input type="radio" name="q9" value="d"> Chính phủ đề cử và tự bầu</label>
+        </div>
+        <button class="btn" onclick="checkQuiz(this)">Kiểm tra</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="quiz-item" data-correct="a">
+        <div class="question">10. “Quyền công dân không tách rời nghĩa vụ công dân” được quy định tại:</div>
+        <div class="options">
+          <label><input type="radio" name="q10" value="a"> Điều 15 Hiến pháp</label>
+          <label><input type="radio" name="q10" value="b"> Điều 2 Hiến pháp</label>
+          <label><input type="radio" name="q10" value="c"> Điều 50 Hiến pháp</label>
+          <label><input type="radio" name="q10" value="d"> Điều 69 Hiến pháp</label>
+        </div>
+        <button class="btn" onclick="checkQuiz(this)">Kiểm tra</button>
+        <div class="result"></div>
+      </div>
+    </section>
+
+    <!-- TỰ LUẬN -->
+    <section id="essay" class="section">
+      <h2>Câu hỏi tự luận & gợi ý trả lời</h2>
+
+      <div class="card highlight">
+        <h3>Câu 1 (thường gặp – 2 điểm)</h3>
+        <p><strong>Trình bày các nguyên tắc tổ chức và hoạt động của bộ máy Nhà nước theo Hiến pháp năm 2013.</strong></p>
+        <p><em>Gợi ý cấu trúc trả lời:</em></p>
+        <ol>
+          <li>Mở đầu: Nêu vị trí của các nguyên tắc trong Hiến pháp (Điều 2, 4, 8…).</li>
+          <li>Nguyên tắc quyền lực nhà nước thuộc về Nhân dân (Điều 2).</li>
+          <li>Nguyên tắc quyền lực thống nhất, có phân công – phối hợp – kiểm soát giữa các cơ quan trong thực hiện quyền lập pháp, hành pháp, tư pháp (Điều 2 khoản 3).</li>
+          <li>Nguyên tắc tập trung dân chủ (Điều 8).</li>
+          <li>Nguyên tắc pháp chế XHCN; Đảng lãnh đạo Nhà nước và xã hội (Điều 4); phục vụ Nhân dân.</li>
+          <li>Kết luận ngắn: Các nguyên tắc bảo đảm bộ máy Nhà nước hoạt động hiệu lực, hiệu quả, vì Nhân dân.</li>
+        </ol>
+      </div>
+
+      <div class="card blue">
+        <h3>Câu 2</h3>
+        <p><strong>Phân tích vị trí, chức năng của Quốc hội theo Hiến pháp 2013.</strong></p>
+        <p><em>Gợi ý:</em> Dẫn Điều 69 → vị trí (cơ quan đại biểu cao nhất, quyền lực nhà nước cao nhất) → ba chức năng lớn (lập hiến/lập pháp; quyết định vấn đề quan trọng; giám sát tối cao) → dẫn thêm một số nhiệm vụ cụ thể ở Điều 70 nếu cần.</p>
+      </div>
+
+      <div class="card green">
+        <h3>Câu 3</h3>
+        <p><strong>So sánh chức năng của Tòa án nhân dân và Viện kiểm sát nhân dân.</strong></p>
+        <p><em>Gợi ý:</em></p>
+        <ul>
+          <li>Tòa án: cơ quan xét xử, thực hiện quyền tư pháp; bảo vệ công lý, quyền con người…</li>
+          <li>Viện kiểm sát: thực hành quyền công tố + kiểm sát hoạt động tư pháp; bảo vệ pháp luật, quyền con người…</li>
+          <li>Điểm giống: đều bảo vệ quyền con người, chế độ XHCN, lợi ích Nhà nước và công dân.</li>
+          <li>Điểm khác: Tòa án chuyên xét xử; Viện kiểm sát chuyên công tố và kiểm sát.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Câu 4 (bài tập nhỏ)</h3>
+        <p><strong>Anh/chị A bị hạn chế một số quyền công dân. Phân tích điều kiện để việc hạn chế đó là hợp hiến.</strong></p>
+        <p><em>Gợi ý:</em> Phải theo quy định của <strong>luật</strong> (không phải văn bản dưới luật), và chỉ trong các trường hợp cần thiết vì lý do quốc phòng, an ninh quốc gia, trật tự an toàn xã hội, đạo đức xã hội, sức khỏe cộng đồng (Điều 14 khoản 2).</p>
+      </div>
+
+      <div class="card yellow">
+        <h3>Câu 5 (chính sách kinh tế)</h3>
+        <p><strong>Trình bày mô hình nền kinh tế Việt Nam theo Hiến pháp 2013.</strong></p>
+        <p><em>Gợi ý:</em> Kinh tế thị trường định hướng XHCN; nhiều hình thức sở hữu, nhiều thành phần kinh tế; kinh tế nhà nước chủ đạo; các thành phần bình đẳng, hợp tác, cạnh tranh theo pháp luật; Nhà nước khuyến khích đầu tư kinh doanh; tài sản hợp pháp không bị quốc hữu hóa (Điều 51).</p>
+      </div>
+    </section>
+
+    <!-- FLASHCARD -->
+    <section id="flashcard" class="section">
+      <h2>Flashcard ôn nhanh</h2>
+      <p>Nhấp vào thẻ để xem đáp án / giải thích.</p>
+
+      <div class="flashcard" onclick="this.classList.toggle('open')">
+        <div class="front">Quốc hội có vị trí như thế nào?</div>
+        <div class="back">Cơ quan đại biểu cao nhất của Nhân dân, cơ quan quyền lực nhà nước cao nhất của nước CHXHCN Việt Nam (Điều 69).</div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('open')">
+        <div class="front">Chính phủ thực hiện quyền gì?</div>
+        <div class="back">Quyền hành pháp. Là cơ quan hành chính nhà nước cao nhất, cơ quan chấp hành của Quốc hội (Điều 94).</div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('open')">
+        <div class="front">Tòa án nhân dân thực hiện quyền gì?</div>
+        <div class="back">Quyền tư pháp. Là cơ quan xét xử của nước CHXHCN Việt Nam (Điều 102).</div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('open')">
+        <div class="front">Viện kiểm sát nhân dân có chức năng gì?</div>
+        <div class="back">Thực hành quyền công tố và kiểm sát hoạt động tư pháp (Điều 107).</div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('open')">
+        <div class="front">Quyền lực nhà nước theo Điều 2 khoản 3?</div>
+        <div class="back">Thống nhất, có sự phân công, phối hợp, kiểm soát giữa các cơ quan nhà nước trong thực hiện quyền lập pháp, hành pháp, tư pháp.</div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('open')">
+        <div class="front">Khi nào quyền con người/công dân bị hạn chế?</div>
+        <div class="back">Chỉ theo quy định của luật, trong trường hợp cần thiết vì lý do quốc phòng, an ninh quốc gia, trật tự an toàn xã hội, đạo đức xã hội, sức khỏe cộng đồng (Điều 14 khoản 2).</div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('open')">
+        <div class="front">Nguyên tắc tập trung dân chủ được quy định ở đâu?</div>
+        <div class="back">Điều 8 khoản 1 Hiến pháp: Nhà nước được tổ chức và hoạt động theo Hiến pháp và pháp luật… thực hiện nguyên tắc tập trung dân chủ.</div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('open')">
+        <div class="front">Mô hình kinh tế Việt Nam?</div>
+        <div class="back">Kinh tế thị trường định hướng xã hội chủ nghĩa; nhiều hình thức sở hữu, nhiều thành phần kinh tế; kinh tế nhà nước giữ vai trò chủ đạo (Điều 51).</div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('open')">
+        <div class="front">Chủ tịch nước do ai bầu?</div>
+        <div class="back">Quốc hội bầu trong số đại biểu Quốc hội (Điều 87).</div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('open')">
+        <div class="front">HĐND và UBND quan hệ thế nào?</div>
+        <div class="back">HĐND là cơ quan quyền lực nhà nước ở địa phương. UBND do HĐND bầu, là cơ quan chấp hành của HĐND và cơ quan hành chính nhà nước ở địa phương.</div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('open')">
+        <div class="front">“Quyền công dân không tách rời nghĩa vụ công dân” ở điều nào?</div>
+        <div class="back">Điều 15 khoản 1 Hiến pháp 2013.</div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('open')">
+        <div class="front">Tài sản hợp pháp của nhà đầu tư có bị quốc hữu hóa không?</div>
+        <div class="back">Không. Tài sản hợp pháp của cá nhân, tổ chức đầu tư, sản xuất, kinh doanh được pháp luật bảo hộ và không bị quốc hữu hóa (Điều 51 khoản 3).</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Ôn tập Luật Hiến pháp • Dựa trên Hiến pháp 2013 (sửa đổi 2025) & các luật tổ chức • Chúc bạn thi tốt! 💪
+  </footer>
+
+  <script>
+    // Navigation
+    document.querySelectorAll('#mainNav button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#mainNav button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.section).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Quiz check
+    function checkQuiz(btn) {
+      const item = btn.closest('.quiz-item');
+      const correct = item.dataset.correct;
+      const selected = item.querySelector('input:checked');
+      const result = item.querySelector('.result');
+      if (!selected) {
+        result.className = 'result wrong';
+        result.textContent = 'Vui lòng chọn một đáp án!';
+        return;
+      }
+      if (selected.value === correct) {
+        result.className = 'result correct';
+        result.textContent = '✅ Chính xác!';
+      } else {
+        result.className = 'result wrong';
+        result.textContent = '❌ Chưa đúng. Đáp án đúng là: ' + correct.toUpperCase();
+      }
+    }
+  </script>
+</body>
+</html>
